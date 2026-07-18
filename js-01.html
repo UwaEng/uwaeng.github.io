@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="js-01-title"></title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/js-01.css">
+<script src="js/layout.js"></script>
+</head>
+<body>
+
+<script>document.write(navHTML)</script>
+
+<div class="model-viewer" id="modelViewer">
+  <span class="model-label" data-i18n="js-01-model-label"></span>
+</div>
+
+<section>
+  <h2 class="section-title" data-i18n="js-01-name"></h2>
+  <p class="proj-desc reveal" data-i18n="js-01-desc"></p>
+  <div class="proj-links reveal">
+    <a href="https://codeberg.org/UwaEng/JS-01" class="link-card" target="_blank" rel="noopener">
+      <span class="link-card-icon">&#128279;</span>
+      <span class="link-card-title" data-i18n="js-01-source-title"></span>
+    </a>
+    <a href="https://pkuschool.yuque.com/vkrd4i/uwaeng/sd8h9sz88ql0su7t" class="link-card" target="_blank" rel="noopener">
+      <span class="link-card-icon">&#128214;</span>
+      <span class="link-card-title" data-i18n="js-01-docs-title"></span>
+    </a>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title" data-i18n="specs-title"></h2>
+  <div class="proj-specs">
+    <div class="spec-item"><div class="label" data-i18n="spec-length"></div><div class="value">—</div></div>
+    <div class="spec-item"><div class="label" data-i18n="spec-width"></div><div class="value">—</div></div>
+    <div class="spec-item"><div class="label" data-i18n="spec-weight"></div><div class="value">—</div></div>
+    <div class="spec-item"><div class="label" data-i18n="spec-depth"></div><div class="value">—</div></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title" data-i18n="gallery-title"></h2>
+  <div class="proj-gallery">
+    <img src="assets/placehold-800x800.svg" alt="" loading="lazy">
+    <img src="assets/placehold-800x800.svg" alt="" loading="lazy">
+    <img src="assets/placehold-800x800.svg" alt="" loading="lazy">
+  </div>
+</section>
+
+<script>document.write(footerHTML)</script>
+
+<script src="js/i18n.js"></script>
+<script src="js/i18n-shared.js"></script>
+<script src="js/i18n-js01.js"></script>
+<script src="js/script.js"></script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const container = document.getElementById('modelViewer');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1a2e);
+
+const camera = new THREE.PerspectiveCamera(30, container.clientWidth / container.clientHeight, 0.01, 50);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1;
+container.appendChild(renderer.domElement);
+
+const ambient = new THREE.AmbientLight(0xffffff, 0.8);
+scene.add(ambient);
+
+const key = new THREE.DirectionalLight(0xffffff, 2.5);
+key.position.set(5, 8, 5);
+scene.add(key);
+
+const fill = new THREE.DirectionalLight(0x22d3ee, 1);
+fill.position.set(-4, 2, -3);
+scene.add(fill);
+
+const rim = new THREE.DirectionalLight(0xffffff, 0.8);
+rim.position.set(-3, 1, -6);
+scene.add(rim);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 1.5;
+controls.minDistance = 0.5;
+controls.maxDistance = 30;
+controls.target.set(0, 0, 0);
+
+const grid = new THREE.GridHelper(4, 20, 0x22d3ee, 0x0d7a8a);
+grid.position.y = -0.01;
+scene.add(grid);
+
+let modelGroup = new THREE.Group();
+scene.add(modelGroup);
+
+const loader = new GLTFLoader();
+
+let loaded = false;
+
+loader.load('assets/js-01_model.glb', (gltf) => {
+  const model = gltf.scene;
+  model.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+  // rotate from z→y (ship faces forward along -z)
+  model.rotation.x = -Math.PI / 2;
+
+  // scale to fit
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z);
+  if (maxDim > 0.001) {
+    const s = 2.5 / maxDim;
+    model.scale.set(s, s, s);
+    box.setFromObject(model);
+  }
+
+  // center via wrapper group
+  const center = box.getCenter(new THREE.Vector3());
+  const wrapper = new THREE.Group();
+  wrapper.position.copy(center.negate());
+  wrapper.add(model);
+  modelGroup.add(wrapper);
+
+  camera.position.set(1.5, 1, 2.2);
+  controls.update();
+  loaded = true;
+}, undefined, (err) => {
+  console.warn('GLB load error:', err);
+  if (!loaded) {
+    // placeholder ship shape
+    const g = new THREE.Group();
+    const hull = new THREE.Mesh(
+      new THREE.BoxGeometry(1.6, 0.3, 0.5),
+      new THREE.MeshStandardMaterial({ color: 0x22d3ee, metalness: 0.3, roughness: 0.4 })
+    );
+    hull.position.y = 0.15;
+    g.add(hull);
+    const bow = new THREE.Mesh(
+      new THREE.ConeGeometry(0.25, 0.5, 8),
+      new THREE.MeshStandardMaterial({ color: 0x22d3ee, metalness: 0.3, roughness: 0.4 })
+    );
+    bow.rotation.x = -Math.PI / 2;
+    bow.position.set(0.9, 0.15, 0);
+    g.add(bow);
+    const cabin = new THREE.Mesh(
+      new THREE.BoxGeometry(0.4, 0.25, 0.35),
+      new THREE.MeshStandardMaterial({ color: 0x0d7a8a, metalness: 0.5, roughness: 0.3 })
+    );
+    cabin.position.set(-0.1, 0.4, 0);
+    g.add(cabin);
+    modelGroup.add(g);
+    camera.position.set(1.5, 1, 2.2);
+    controls.update();
+  }
+});
+
+function resize() {
+  const w = container.clientWidth;
+  const h = container.clientHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+
+window.addEventListener('resize', resize);
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+animate();
+</script>
+
+</body>
+</html>

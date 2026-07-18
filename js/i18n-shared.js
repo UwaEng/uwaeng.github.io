@@ -1,0 +1,31 @@
+Object.assign(i18n.en, {
+  'nav-projects': 'Projects',
+  'nav-join': 'Why Join',
+  'nav-navigate': 'Navigate',
+  'nav-contact': 'Contact',
+  'footer-nav-site': 'Site',
+  'footer-nav-home': 'Home',
+  'footer-nav-other': 'Other',
+  'footer-nav-contact': 'Find Us',
+  'footer-copy': '2026 PKUS UwaEng - Underwater Engineering Club',
+  'link-codeberg': 'Codeberg',
+  'link-yuque': 'Yuque',
+  'aria-lang': 'Toggle language',
+  'aria-theme': 'Toggle theme',
+});
+
+Object.assign(i18n.zh, {
+  'nav-projects': '项目',
+  'nav-join': '为何加入',
+  'nav-navigate': '导航',
+  'nav-contact': '联系',
+  'footer-nav-site': '网站',
+  'footer-nav-home': '首页',
+  'footer-nav-other': '其他',
+  'footer-nav-contact': '找到我们',
+  'footer-copy': '2026 北大附中 UwaEng - 水下工程社',
+  'link-codeberg': 'Codeberg',
+  'link-yuque': '语雀',
+  'aria-lang': '切换语言',
+  'aria-theme': '切换主题',
+});

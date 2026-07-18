@@ -7,6 +7,13 @@ document.querySelectorAll('.scroll-btn').forEach(btn => {
   });
 });
 
+// ─── project card click ───
+document.querySelectorAll('.project-card[data-href]').forEach(card => {
+  card.addEventListener('click', () => {
+    location.href = card.dataset.href;
+  });
+});
+
 // ─── intersection observer for reveals ───
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -21,6 +28,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 // ─── hero dim on scroll ───
 (function() {
   const hero = document.getElementById('hero');
+  if (!hero) return;
   const dimmer = hero.querySelector('.hero-dimmer');
   const content = document.getElementById('heroContent');
 
@@ -73,4 +81,41 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
       updateBtn();
     }
   });
+})();
+
+// ─── why-join grid spotlight ───
+(function() {
+  const section = document.getElementById('why-join');
+  if (!section) return;
+  section.addEventListener('mousemove', e => {
+    const r = section.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+    const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
+    section.style.setProperty('--mx', x + '%');
+    section.style.setProperty('--my', y + '%');
+  });
+})();
+
+// ─── join panel full-screen animations ───
+(function() {
+  const panels = document.querySelectorAll('.join-panel');
+  if (!panels.length) return;
+
+  const animObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const panel = entry.target;
+      if (panel.dataset.animated) return;
+      panel.dataset.animated = 'true';
+
+      panel.classList.add('visible');
+      const reveals = panel.querySelectorAll('.join-reveal');
+      reveals.forEach((el, i) => {
+        el.style.transitionDelay = `${0.3 + i * 0.15}s`;
+        el.classList.add('visible');
+      });
+    });
+  }, { threshold: 0 });
+  panels.forEach(p => animObserver.observe(p));
+
 })();

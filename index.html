@@ -3,23 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-i18n="page-title">UwaEng - 水下工程俱乐部 - 北大附中</title>
+<title data-i18n="page-title"></title>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/layout.js"></script>
 </head>
 <body>
 
-<nav>
-  <div class="logo">
-    <img src="assets/uwaeng_icon-rc.4.1.2-plain.svg" alt="">
-    <span>uwa<em>eng</em></span>
-  </div>
-  <div class="nav-right">
-    <a href="#projects" data-i18n="nav-projects"></a>
-    <a href="#contact" data-i18n="nav-contact"></a>
-    <button class="lang-toggle" id="langToggle" aria-label="Toggle language">中</button>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#9681;</button>
-  </div>
-</nav>
+<script>document.write(navHTML)</script>
 
 <!-- ─── HERO ─── -->
 <section id="hero">
@@ -31,43 +21,29 @@
     </div>
     <p class="sub" data-i18n="hero-sub"></p>
     <p class="tagline" data-i18n="hero-tagline"></p>
-    <a class="btn" href="#why-join" data-i18n="hero-btn"></a>
+    <a class="btn" href="#contact" data-i18n="hero-btn"></a>
   </div>
 </section>
 
 <!-- ─── PROJECTS ─── -->
-<section id="projects">
+<section id="projects" class="grid-bg">
   <h2 class="section-title reveal" data-i18n="projects-title"></h2>
   <div class="scroll-wrapper reveal">
-    <button class="scroll-btn left" aria-label="Scroll left">&#8249;</button>
-    <button class="scroll-btn right" aria-label="Scroll right">&#8250;</button>
+    <button class="scroll-btn left" data-i18n-aria="aria-scroll-left">&#8249;</button>
+    <button class="scroll-btn right" data-i18n-aria="aria-scroll-right">&#8250;</button>
     <div class="scroll-container" id="scrollContainer">
-      <div class="project-card">
-        <img src="assets/placehold-600x350.svg" alt="Remora ROV" loading="lazy">
+      <div class="project-card" data-href="js-01.html">
+        <img src="assets/js-01_head.png" data-i18n-alt="alt-js01" loading="lazy">
         <div class="card-body">
           <h3 data-i18n="proj-1-title"></h3>
           <p data-i18n="proj-1-desc"></p>
         </div>
       </div>
-      <div class="project-card">
-        <img src="assets/placehold-600x350.svg" alt="Nautilus AUV" loading="lazy">
+      <div class="project-card" data-href="gn-01.html">
+        <img src="assets/gn-01_head.png" data-i18n-alt="alt-gn01" loading="lazy">
         <div class="card-body">
           <h3 data-i18n="proj-2-title"></h3>
           <p data-i18n="proj-2-desc"></p>
-        </div>
-      </div>
-      <div class="project-card">
-        <img src="assets/placehold-600x350.svg" alt="SeaMap" loading="lazy">
-        <div class="card-body">
-          <h3 data-i18n="proj-3-title"></h3>
-          <p data-i18n="proj-3-desc"></p>
-        </div>
-      </div>
-      <div class="project-card">
-        <img src="assets/placehold-600x350.svg" alt="AquaArm" loading="lazy">
-        <div class="card-body">
-          <h3 data-i18n="proj-4-title"></h3>
-          <p data-i18n="proj-4-desc"></p>
         </div>
       </div>
     </div>
@@ -75,44 +51,50 @@
 </section>
 
 <!-- ─── WHY JOIN ─── -->
-<section id="why-join">
+<section id="why-join" class="grid-bg">
   <h2 class="section-title reveal" data-i18n="join-title"></h2>
 
-  <div class="reason">
-    <div class="reason-visual reveal reveal-left">&#128295;</div>
-    <div class="reason-content reveal reveal-right">
-      <h3 data-i18n="join-1-title"></h3>
-      <p data-i18n="join-1-desc"></p>
+  <div class="join-panel" data-panel="1">
+    <div class="join-visual">
+      <img class="join-image" src="assets/placehold-800x800.svg" data-i18n-alt="alt-join-1" loading="lazy">
+    </div>
+    <div class="join-content">
+      <span class="join-number">01</span>
+      <h3 class="join-reveal" data-i18n="join-1-title"></h3>
+      <p class="join-reveal" data-i18n="join-1-desc"></p>
     </div>
   </div>
 
-  <div class="reason right">
-    <div class="reason-visual reveal reveal-right">&#128101;</div>
-    <div class="reason-content reveal reveal-left">
-      <h3 data-i18n="join-2-title"></h3>
-      <p data-i18n="join-2-desc"></p>
+  <div class="join-panel reverse" data-panel="2">
+    <div class="join-visual">
+      <img class="join-image" src="assets/teamwork.png" data-i18n-alt="alt-join-2" loading="lazy">
+    </div>
+    <div class="join-content">
+      <span class="join-number">02</span>
+      <h3 class="join-reveal" data-i18n="join-2-title"></h3>
+      <p class="join-reveal" data-i18n="join-2-desc"></p>
     </div>
   </div>
 
-  <div class="reason">
-    <div class="reason-visual reveal reveal-left">&#127754;</div>
-    <div class="reason-content reveal reveal-right">
-      <h3 data-i18n="join-3-title"></h3>
-      <p data-i18n="join-3-desc"></p>
+  <div class="join-panel" data-panel="3">
+    <div class="join-visual">
+      <img class="join-image" src="assets/placehold-800x800.svg" data-i18n-alt="alt-join-3" loading="lazy">
+    </div>
+    <div class="join-content">
+      <span class="join-number">03</span>
+      <h3 class="join-reveal" data-i18n="join-3-title"></h3>
+      <p class="join-reveal" data-i18n="join-3-desc"></p>
     </div>
   </div>
+
 </section>
 
 <!-- ─── FOOTER ─── -->
-<footer id="contact">
-  <div class="links">
-    <a href="https://github.com/UwaEng" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://pkuschool.yuque.com/vkrd4i/uwaeng" data-i18n="link-yuque" target="_blank" rel="noopener">Yuque</a>
-  </div>
-  <div class="copy" data-i18n="footer-copy"></div>
-</footer>
+<script>document.write(footerHTML)</script>
 
 <script src="js/i18n.js"></script>
+<script src="js/i18n-shared.js"></script>
+<script src="js/i18n-index.js"></script>
 <script src="js/script.js"></script>
 
 </body>
