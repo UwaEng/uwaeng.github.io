@@ -1,9 +1,20 @@
 var i18n = { en: {}, zh: {} };
 
-var currentLang = localStorage.getItem('uwaeng-lang');
-if (!currentLang) {
-  currentLang = navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'zh';
+function getLang() {
+  try { var v = localStorage.getItem('uwaeng-lang'); if (v) return v; } catch(e) {}
+  try {
+    var c = document.cookie.match(/(?:^|; )uwaeng-lang=([^;]+)/);
+    if (c) return c[1];
+  } catch(e) {}
+  return navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'en';
 }
+
+function setLang(lang) {
+  try { localStorage.setItem('uwaeng-lang', lang); } catch(e) {}
+  try { document.cookie = 'uwaeng-lang=' + lang + ';path=/;max-age=31536000'; } catch(e) {}
+}
+
+var currentLang = getLang();
 
 function applyLang(lang) {
   const dict = i18n[lang];
@@ -27,7 +38,7 @@ function applyLang(lang) {
     if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
   });
   document.getElementById('langToggle').textContent = lang === 'en' ? '\u4e2d' : 'EN';
-  localStorage.setItem('uwaeng-lang', lang);
+  setLang(lang);
 }
 
 document.getElementById('langToggle').addEventListener('click', () => {

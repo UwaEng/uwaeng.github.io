@@ -1,8 +1,8 @@
 Object.assign(i18n.en, {
-  'page-title': 'UwaEng',
+  'page-title': 'UwaEng - Underwater Engineering Club - PKUS',
   'hero-sub': 'PKUS · Underwater Engineering Club',
   'hero-tagline': 'foobar',
-  'hero-btn': 'Contact',
+  'hero-btn': 'Find Us',
   'projects-title': 'Projects',
   'proj-1-title': 'JS-01 "Sphyraenus"',
   'proj-1-desc': 'Competition machine 01',

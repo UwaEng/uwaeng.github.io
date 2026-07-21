@@ -14,17 +14,6 @@ document.querySelectorAll('.project-card[data-href]').forEach(card => {
   });
 });
 
-// ─── intersection observer for reveals ───
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.15 });
-
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
 // ─── hero dim on scroll ───
 (function() {
   const hero = document.getElementById('hero');
@@ -80,19 +69,6 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     if (!html.classList.contains('dark') && !html.classList.contains('light')) {
       updateBtn();
     }
-  });
-})();
-
-// ─── why-join grid spotlight ───
-(function() {
-  const section = document.getElementById('why-join');
-  if (!section) return;
-  section.addEventListener('mousemove', e => {
-    const r = section.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
-    const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
-    section.style.setProperty('--mx', x + '%');
-    section.style.setProperty('--my', y + '%');
   });
 })();
 
