@@ -1,7 +1,7 @@
 var navHTML =
 '<nav>' +
   '<a href="index.html" class="logo">' +
-    '<img src="assets/uwaeng_icon-rc.4.1.2-plain.svg" alt="">' +
+    '<img src="assets/icons/uwaeng_icon-rc.4.1.2-plain.svg" alt="">' +
     '<span>uwa<em>eng</em></span>' +
   '</a>' +
   '<div class="nav-right">' +

@@ -9,6 +9,84 @@
 
 .model-viewer canvas { display: block; }
 
+.compare-slider {
+  max-width: 800px;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.compare-track {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.compare-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.compare-img-right {
+  clip-path: inset(0 0 0 50%);
+}
+
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #fff;
+  cursor: ew-resize;
+  transform: translateX(-50%);
+  z-index: 2;
+  box-shadow: 0 0 8px rgba(0,0,0,0.4);
+}
+
+.compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(0,0,0,0.3);
+  border: 3px solid var(--teal);
+}
+
+.compare-knob::before,
+.compare-knob::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+}
+
+.compare-knob::before {
+  left: 6px;
+  border-left: 2px solid var(--teal);
+  border-bottom: 2px solid var(--teal);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.compare-knob::after {
+  right: 6px;
+  border-right: 2px solid var(--teal);
+  border-top: 2px solid var(--teal);
+  transform: translateY(-50%) rotate(45deg);
+}
+
 .model-label {
   position: absolute;
   bottom: 2rem;

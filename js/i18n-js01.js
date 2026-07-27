@@ -7,6 +7,7 @@ Object.assign(i18n.en, {
   'js-01-docs-title': 'Yuque',
   'js-01-media-1': 'Description for the first image.',
   'js-01-media-2': 'Description for the second image.',
+  'slider-title': 'From Theory to Practice',
 });
 
 Object.assign(i18n.zh, {
@@ -18,6 +19,7 @@ Object.assign(i18n.zh, {
   'js-01-docs-title': '语雀',
   'js-01-media-1': '第一张图片的描述。',
   'js-01-media-2': '第二张图片的描述。',
+  'slider-title': '从理论到实践',
 });
 
 applyLang(currentLang);

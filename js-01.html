@@ -21,11 +21,11 @@
   <p class="proj-desc" data-i18n="js-01-desc"></p>
   <div class="proj-links">
     <a href="https://codeberg.org/UwaEng/JS-01" class="link-card" target="_blank" rel="noopener">
-      <img src="assets/codeberg-logo_white.svg" alt="" class="link-card-icon">
+      <img src="assets/icons/codeberg-logo_white.svg" alt="" class="link-card-icon">
       <span class="link-card-title" data-i18n="js-01-source-title"></span>
     </a>
     <a href="https://pkuschool.yuque.com/vkrd4i/uwaeng/bp8tghxle8azzm5b" class="link-card" target="_blank" rel="noopener">
-      <img src="assets/yuque-logo.svg" alt="" class="link-card-icon">
+      <img src="assets/icons/yuque-logo.svg" alt="" class="link-card-icon">
       <span class="link-card-title" data-i18n="js-01-docs-title"></span>
     </a>
   </div>
@@ -35,7 +35,7 @@
   <div class="media-rows">
     <div class="media-row">
       <div class="media-visual">
-        <img src="assets/js-01-3d.jpg" alt="" loading="lazy">
+        <img src="assets/img/js-01/3d-parts.jpg" alt="" loading="lazy">
       </div>
       <div class="media-content">
         <p data-i18n="js-01-media-1"></p>
@@ -43,7 +43,7 @@
     </div>
     <div class="media-row reverse">
       <div class="media-visual">
-        <img src="assets/js-01-fsim.jpg" alt="" loading="lazy">
+        <img src="assets/img/js-01/fluidsim.jpg" alt="" loading="lazy">
       </div>
       <div class="media-content">
         <p data-i18n="js-01-media-2"></p>
@@ -51,6 +51,52 @@
     </div>
   </div>
 </section>
+
+<section>
+  <h2 class="section-title" data-i18n="slider-title"></h2>
+  <div class="compare-slider" id="compareSlider">
+    <div class="compare-track">
+      <img class="compare-img" src="assets/img/js-01/diff-model.jpg" alt="">
+      <img class="compare-img compare-img-right" src="assets/img/js-01/diff-real.jpg" alt="">
+      <div class="compare-divider" id="compareDivider">
+        <div class="compare-knob"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const slider = document.getElementById('compareSlider');
+  const track = slider.querySelector('.compare-track');
+  const rightImg = slider.querySelector('.compare-img-right');
+  const divider = slider.querySelector('.compare-divider');
+  let dragging = false;
+
+  function setPos(pct) {
+    pct = Math.max(0, Math.min(100, pct));
+    rightImg.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+    divider.style.left = pct + '%';
+  }
+
+  function posFromEvent(e) {
+    const rect = track.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    return (x / rect.width) * 100;
+  }
+
+  divider.addEventListener('mousedown', function(e) { dragging = true; e.preventDefault(); });
+  divider.addEventListener('touchstart', function(e) { dragging = true; e.preventDefault(); });
+
+  document.addEventListener('mousemove', function(e) { if (dragging) setPos(posFromEvent(e)); });
+  document.addEventListener('touchmove', function(e) { if (dragging) setPos(posFromEvent(e)); });
+
+  document.addEventListener('mouseup', function() { dragging = false; });
+  document.addEventListener('touchend', function() { dragging = false; });
+
+  setPos(50);
+})();
+</script>
 
 <script>document.write(footerHTML)</script>
 
@@ -122,7 +168,7 @@ const loader = new GLTFLoader();
 
 let loaded = false;
 
-loader.load('assets/js-01_model.glb', (gltf) => {
+loader.load('assets/3d/js-01_model.glb', (gltf) => {
   const model = gltf.scene;
   model.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
   // rotate from z→y (ship faces forward along -z)
