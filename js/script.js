@@ -41,6 +41,28 @@ document.querySelectorAll('.project-card[data-href]').forEach(card => {
 
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
 
+  function getTheme() {
+    try { var v = localStorage.getItem('uwaeng-theme'); if (v) return v; } catch(e) {}
+    try {
+      var c = document.cookie.match(/(?:^|; )uwaeng-theme=([^;]+)/);
+      if (c) return c[1];
+    } catch(e) {}
+    return 'auto';
+  }
+
+  function setTheme(theme) {
+    try { localStorage.setItem('uwaeng-theme', theme); } catch(e) {}
+    try { document.cookie = 'uwaeng-theme=' + theme + ';path=/;max-age=31536000'; } catch(e) {}
+  }
+
+  function applyTheme(theme) {
+    html.classList.remove('dark', 'light');
+    if (theme === 'dark') html.classList.add('dark');
+    else if (theme === 'light') html.classList.add('light');
+    updateBtn();
+    setTheme(theme);
+  }
+
   function getIcon() {
     const isDark = html.classList.contains('dark');
     const isLight = html.classList.contains('light');
@@ -51,24 +73,16 @@ document.querySelectorAll('.project-card[data-href]').forEach(card => {
 
   function updateBtn() { btn.innerHTML = getIcon(); }
 
-  function nextMode() {
-    if (!html.classList.contains('dark') && !html.classList.contains('light')) {
-      html.classList.add('dark');
-    } else if (html.classList.contains('dark')) {
-      html.classList.replace('dark', 'light');
-    } else {
-      html.classList.remove('light');
-    }
-    updateBtn();
-  }
+  applyTheme(getTheme());
 
-  btn.addEventListener('click', nextMode);
-  updateBtn();
+  btn.addEventListener('click', () => {
+    const current = getTheme();
+    const next = current === 'auto' ? 'dark' : current === 'dark' ? 'light' : 'auto';
+    applyTheme(next);
+  });
 
   prefersDark.addEventListener('change', () => {
-    if (!html.classList.contains('dark') && !html.classList.contains('light')) {
-      updateBtn();
-    }
+    if (getTheme() === 'auto') updateBtn();
   });
 })();
 
