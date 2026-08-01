@@ -1,0 +1,24 @@
+---
+import { T } from '../i18n/translations';
+
+const links = [
+  { href: '/#projects', key: 'nav-projects' },
+  { href: '/#why-join', key: 'nav-join' },
+  { href: '/#footer', key: 'nav-navigate' },
+  { href: '/find_us', key: 'footer-nav-contact' },
+];
+---
+
+<nav>
+  <a href="/" class="logo">
+    <img src="/assets/icons/uwaeng_icon-rc.4.1.2-plain.svg" alt="" />
+    <span>uwa<em>eng</em></span>
+  </a>
+  <div class="nav-right">
+    {links.map(({ href, key }) => (
+      <a href={href} data-i18n={key}>{T(key)}</a>
+    ))}
+    <button class="nav-btn lang-toggle" id="langToggle" data-i18n-aria="aria-lang">中</button>
+    <button class="nav-btn theme-toggle" id="themeToggle" data-i18n-aria="aria-theme">&#9681;</button>
+  </div>
+</nav>

@@ -1,0 +1,52 @@
+---
+import '../styles/style.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { T, DEFAULT_LANG } from '../i18n/translations';
+
+interface Props {
+  titleKey: string;
+}
+
+const { titleKey } = Astro.props;
+const defaultTitle = T(titleKey);
+---
+
+<!doctype html>
+<html lang={DEFAULT_LANG}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/uwaeng_icon-rc.4.1.2-plain.svg" />
+    <title data-i18n={titleKey}>{defaultTitle}</title>
+    <script is:inline>
+      // Apply stored theme before first paint to avoid flash
+      (function () {
+        var t = '';
+        try {
+          t = localStorage.getItem('uwaeng-theme') || '';
+        } catch (e) {}
+        if (!t) {
+          try {
+            var m = document.cookie.match(/(?:^|; )uwaeng-theme=([^;]+)/);
+            if (m) t = m[1];
+          } catch (e) {}
+        }
+        var h = document.documentElement;
+        if (t === 'dark') h.classList.add('dark');
+        else if (t === 'light') h.classList.add('light');
+      })();
+    </script>
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

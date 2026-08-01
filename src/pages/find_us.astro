@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { T } from '../i18n/translations';
+
+const contactLinks = [
+  { href: 'https://codeberg.org/UwaEng', icon: '/assets/icons/codeberg-logo_white.svg', titleKey: 'link-codeberg', descKey: 'link-codeberg-desc' },
+  { href: 'https://pkuschool.yuque.com/vkrd4i/uwaeng', icon: '/assets/icons/yuque-logo.svg', titleKey: 'link-yuque', descKey: 'link-yuque-desc' },
+  { href: 'mailto:suxymail@163.com', icon: '/assets/icons/email_icon.svg', title: 'Email', descKey: 'link-email-desc' },
+];
+---
+
+<BaseLayout titleKey="findus-title">
+  <section>
+    <h2 class="section-title" data-i18n="findus-heading">{T('findus-heading')}</h2>
+
+    <div class="contact-wechat">
+      <div class="contact-wechat-header">
+        <img src="/assets/icons/wechat_icon.svg" alt="" />
+        <span data-i18n="findus-wechat-title">{T('findus-wechat-title')}</span>
+      </div>
+      <div class="contact-qr-single">
+        <figure>
+          <img src="/assets/img/placehold/placehold-800x800.svg" alt="" />
+          <figcaption data-i18n="findus-qr-1">{T('findus-qr-1')}</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="contact-links">
+      {contactLinks.map(({ href, icon, titleKey, title, descKey }) => (
+        <a href={href} class="contact-link-card" target="_blank" rel="noopener">
+          <img src={icon} alt="" />
+          <div class="contact-link-text">
+            <span data-i18n={titleKey}>{titleKey ? T(titleKey) : title}</span>
+            <small data-i18n={descKey}>{T(descKey)}</small>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

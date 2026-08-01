@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LinkCard from '../components/LinkCard.astro';
+import MediaRow from '../components/MediaRow.astro';
+import { T } from '../i18n/translations';
+
+const links = [
+  { href: 'https://pkuschool.yuque.com/vkrd4i/uwaeng/sd8h9sz88ql0su7t', icon: '/assets/icons/yuque-logo.svg', titleKey: 'gn-01-docs-title' },
+];
+
+const media = [
+  { src: '/assets/img/gn-01/design-1.jpg', textKey: 'gn-01-media-1' },
+  { src: '/assets/img/gn-01/design-2.jpg', textKey: 'gn-01-media-2', reverse: true },
+];
+---
+
+<BaseLayout titleKey="gn-01-title">
+  <section>
+    <div class="proj-header">
+      <img class="proj-header-img" src="/assets/img/gn-01/cover.jpg" alt="" loading="lazy" />
+    </div>
+    <h2 class="section-title" data-i18n="gn-01-name">{T('gn-01-name')}</h2>
+    <p class="proj-desc" data-i18n="gn-01-desc">{T('gn-01-desc')}</p>
+    <div class="proj-links">
+      {links.map((l) => <LinkCard {...l} />)}
+    </div>
+  </section>
+
+  <section>
+    <div class="media-rows">
+      {media.map((m) => <MediaRow {...m} />)}
+    </div>
+  </section>
+</BaseLayout>

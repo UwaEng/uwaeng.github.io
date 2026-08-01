@@ -1,0 +1,45 @@
+---
+import '../styles/js-01.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LinkCard from '../components/LinkCard.astro';
+import MediaRow from '../components/MediaRow.astro';
+import CompareSlider from '../components/CompareSlider.astro';
+import ModelViewer from '../components/ModelViewer.astro';
+import { T } from '../i18n/translations';
+
+const links = [
+  { href: 'https://codeberg.org/UwaEng/JS-01', icon: '/assets/icons/codeberg-logo_white.svg', titleKey: 'js-01-source-title' },
+  { href: 'https://pkuschool.yuque.com/vkrd4i/uwaeng/bp8tghxle8azzm5b', icon: '/assets/icons/yuque-logo.svg', titleKey: 'js-01-docs-title' },
+];
+
+const media = [
+  { src: '/assets/img/js-01/3d-parts.jpg', textKey: 'js-01-media-1' },
+  { src: '/assets/img/js-01/fluidsim.jpg', textKey: 'js-01-media-2', reverse: true },
+];
+---
+
+<BaseLayout titleKey="js-01-title">
+  <ModelViewer modelSrc="/assets/3d/js-01_model.glb" labelKey="js-01-model-label" />
+
+  <section>
+    <h2 class="section-title" data-i18n="js-01-name">{T('js-01-name')}</h2>
+    <p class="proj-desc" data-i18n="js-01-desc">{T('js-01-desc')}</p>
+    <div class="proj-links">
+      {links.map((l) => <LinkCard {...l} />)}
+    </div>
+  </section>
+
+  <section>
+    <div class="media-rows">
+      {media.map((m) => <MediaRow {...m} />)}
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title" data-i18n="slider-title">{T('slider-title')}</h2>
+    <CompareSlider
+      leftSrc="/assets/img/js-01/diff-model.jpg"
+      rightSrc="/assets/img/js-01/diff-real.jpg"
+    />
+  </section>
+</BaseLayout>

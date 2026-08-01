@@ -1,0 +1,23 @@
+---
+import { T } from '../i18n/translations';
+
+interface Props {
+  href: string;
+  imgSrc: string;
+  imgAltKey: string;
+  titleKey: string;
+  descKey: string;
+}
+
+const { href, imgSrc, imgAltKey, titleKey, descKey } = Astro.props;
+---
+
+<a href={href} class="project-card">
+  <div class="project-card-img">
+    <img src={imgSrc} data-i18n-alt={imgAltKey} alt={T(imgAltKey)} loading="lazy" />
+  </div>
+  <div class="card-body">
+    <h3 data-i18n={titleKey}>{T(titleKey)}</h3>
+    <p data-i18n={descKey}>{T(descKey)}</p>
+  </div>
+</a>

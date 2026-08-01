@@ -1,0 +1,20 @@
+---
+import { T } from '../i18n/translations';
+
+interface Props {
+  src: string;
+  textKey: string;
+  reverse?: boolean;
+}
+
+const { src, textKey, reverse = false } = Astro.props;
+---
+
+<div class={reverse ? 'media-row reverse' : 'media-row'}>
+  <div class="media-visual">
+    <img src={src} alt="" loading="lazy" />
+  </div>
+  <div class="media-content">
+    <p data-i18n={textKey}>{T(textKey)}</p>
+  </div>
+</div>

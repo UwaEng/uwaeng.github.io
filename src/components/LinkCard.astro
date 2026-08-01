@@ -1,0 +1,16 @@
+---
+import { T } from '../i18n/translations';
+
+interface Props {
+  href: string;
+  icon: string;
+  titleKey: string;
+}
+
+const { href, icon, titleKey } = Astro.props;
+---
+
+<a href={href} class="link-card" target="_blank" rel="noopener">
+  <img src={icon} alt="" class="link-card-icon" />
+  <span class="link-card-title" data-i18n={titleKey}>{T(titleKey)}</span>
+</a>

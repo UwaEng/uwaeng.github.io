@@ -1,0 +1,160 @@
+---
+import { T } from '../i18n/translations';
+
+interface Props {
+  modelSrc: string;
+  labelKey: string;
+}
+
+const { modelSrc, labelKey } = Astro.props;
+---
+
+<div class="model-viewer" id="modelViewer" data-model={modelSrc}>
+  <span class="model-label" data-i18n={labelKey}>{T(labelKey)}</span>
+</div>
+
+<script>
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+  const container = document.getElementById('modelViewer');
+  if (container) {
+    const modelSrc = container.dataset.model;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1a2e);
+
+    const camera = new THREE.PerspectiveCamera(
+      30,
+      container.clientWidth / container.clientHeight,
+      0.01,
+      50
+    );
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1;
+    container.appendChild(renderer.domElement);
+
+    const ambient = new THREE.AmbientLight(0xffffff, 0.8);
+    scene.add(ambient);
+
+    const key = new THREE.DirectionalLight(0xffffff, 2.5);
+    key.position.set(5, 8, 5);
+    scene.add(key);
+
+    const fill = new THREE.DirectionalLight(0x22d3ee, 1);
+    fill.position.set(-4, 2, -3);
+    scene.add(fill);
+
+    const rim = new THREE.DirectionalLight(0xffffff, 0.8);
+    rim.position.set(-3, 1, -6);
+    scene.add(rim);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.5;
+    controls.minDistance = 0.5;
+    controls.maxDistance = 30;
+    controls.target.set(0, 0, 0);
+
+    const grid = new THREE.GridHelper(4, 20, 0x22d3ee, 0x0d7a8a);
+    grid.position.y = -0.01;
+    scene.add(grid);
+
+    const modelGroup = new THREE.Group();
+    scene.add(modelGroup);
+
+    const loader = new GLTFLoader();
+    let loaded = false;
+
+    loader.load(
+      modelSrc,
+      (gltf) => {
+        const model = gltf.scene;
+        model.traverse((c) => {
+          if ((c as THREE.Mesh).isMesh) {
+            c.castShadow = true;
+            c.receiveShadow = true;
+          }
+        });
+        // rotate from z→y (ship faces forward along -z)
+        model.rotation.x = -Math.PI / 2;
+
+        // scale to fit
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z);
+        if (maxDim > 0.001) {
+          const s = 2.5 / maxDim;
+          model.scale.set(s, s, s);
+          box.setFromObject(model);
+        }
+
+        // center via wrapper group
+        const center = box.getCenter(new THREE.Vector3());
+        const wrapper = new THREE.Group();
+        wrapper.position.copy(center.negate());
+        wrapper.add(model);
+        modelGroup.add(wrapper);
+
+        camera.position.set(1.5, 1, 2.2);
+        controls.update();
+        loaded = true;
+      },
+      undefined,
+      (err) => {
+        console.warn('GLB load error:', err);
+        if (!loaded) {
+          // placeholder ship shape
+          const g = new THREE.Group();
+          const hull = new THREE.Mesh(
+            new THREE.BoxGeometry(1.6, 0.3, 0.5),
+            new THREE.MeshStandardMaterial({ color: 0x22d3ee, metalness: 0.3, roughness: 0.4 })
+          );
+          hull.position.y = 0.15;
+          g.add(hull);
+          const bow = new THREE.Mesh(
+            new THREE.ConeGeometry(0.25, 0.5, 8),
+            new THREE.MeshStandardMaterial({ color: 0x22d3ee, metalness: 0.3, roughness: 0.4 })
+          );
+          bow.rotation.x = -Math.PI / 2;
+          bow.position.set(0.9, 0.15, 0);
+          g.add(bow);
+          const cabin = new THREE.Mesh(
+            new THREE.BoxGeometry(0.4, 0.25, 0.35),
+            new THREE.MeshStandardMaterial({ color: 0x0d7a8a, metalness: 0.5, roughness: 0.3 })
+          );
+          cabin.position.set(-0.1, 0.4, 0);
+          g.add(cabin);
+          modelGroup.add(g);
+          camera.position.set(1.5, 1, 2.2);
+          controls.update();
+        }
+      }
+    );
+
+    function resize() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    window.addEventListener('resize', resize);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  }
+</script>

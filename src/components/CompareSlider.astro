@@ -1,0 +1,47 @@
+---
+interface Props {
+  leftSrc: string;
+  rightSrc: string;
+}
+
+const { leftSrc, rightSrc } = Astro.props;
+---
+
+<div class="compare-slider" id="compareSlider">
+  <div class="compare-track">
+    <img class="compare-img" src={leftSrc} alt="" />
+    <img class="compare-img compare-img-right" src={rightSrc} alt="" />
+    <div class="compare-divider" id="compareDivider">
+      <div class="compare-knob"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const slider = document.getElementById('compareSlider')!;
+  const track = slider.querySelector('.compare-track') as HTMLElement;
+  const rightImg = slider.querySelector('.compare-img-right') as HTMLElement;
+  const divider = slider.querySelector('.compare-divider') as HTMLElement;
+  let dragging = false;
+
+  const setPos = (pct: number) => {
+    pct = Math.max(0, Math.min(100, pct));
+    rightImg.style.clipPath = `inset(0 0 0 ${pct}%)`;
+    divider.style.left = `${pct}%`;
+  };
+
+  const onMove = (clientX: number) => {
+    const rect = track.getBoundingClientRect();
+    setPos(((clientX - rect.left) / rect.width) * 100);
+  };
+
+  divider.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    divider.setPointerCapture(e.pointerId);
+  });
+  divider.addEventListener('pointermove', (e) => dragging && onMove(e.clientX));
+  divider.addEventListener('pointerup', () => (dragging = false));
+  divider.addEventListener('pointercancel', () => (dragging = false));
+
+  setPos(50);
+</script>

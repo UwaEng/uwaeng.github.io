@@ -1,0 +1,33 @@
+---
+import { T } from '../i18n/translations';
+
+const columns = [
+  { headingKey: 'footer-nav-site', links: [{ href: '/', key: 'footer-nav-home' }] },
+  {
+    headingKey: 'nav-projects',
+    links: [
+      { href: '/js-01', label: 'JS-01' },
+      { href: '/gn-01', label: 'GN-01' },
+    ],
+  },
+  { headingKey: 'footer-nav-other', links: [{ href: '/find_us', key: 'footer-nav-contact' }] },
+];
+---
+
+<footer id="footer">
+  <div class="footer-nav">
+    {columns.map(({ headingKey, links }) => (
+      <div class="footer-nav-col">
+        <span class="footer-nav-heading" data-i18n={headingKey}>{T(headingKey)}</span>
+        {links.map((l) =>
+          l.key ? (
+            <a href={l.href} data-i18n={l.key}>{T(l.key)}</a>
+          ) : (
+            <a href={l.href}>{l.label}</a>
+          )
+        )}
+      </div>
+    ))}
+  </div>
+  <div class="copy" data-i18n="footer-copy">{T('footer-copy')}</div>
+</footer>
