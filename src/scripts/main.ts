@@ -64,6 +64,7 @@ function initTheme() {
     html.classList.remove('dark', 'light');
     if (theme === 'dark') html.classList.add('dark');
     else if (theme === 'light') html.classList.add('light');
+    else if (prefersDark.matches) html.classList.add('dark');
     btn!.innerHTML =
       theme === 'dark' ? '\u{1F319}' : theme === 'light' ? '\u2600\uFE0F' : '\u25D0';
     writeStore('uwaeng-theme', theme);

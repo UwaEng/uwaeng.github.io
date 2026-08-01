@@ -8,16 +8,11 @@
   font-display: swap;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   COLOR SCHEME
-   To modify site colors, edit the values below.
-   Each theme block (light / dark) defines the same set of
-   semantic variables for easy cross-theme comparison.
-   ═══════════════════════════════════════════════════════════════ */
-
-/* ── Light theme (default) ── */
+/* ═══ THEME ═══
+   Light values are the default on :root. The pre-paint script in the
+   layout adds .dark/.light on <html> based on the stored preference
+   (or the system scheme when set to auto), so no media queries needed. */
 :root {
-  /* Base palette */
   --navy:  #0b1a2e;
   --deep:  #0f2847;
   --teal:  #0d7a8a;
@@ -26,54 +21,27 @@
   --white: #ffffff;
   --gray:  #64748b;
 
-  /* Page */
   --bg:   #f8fafc;
   --text: #0f172a;
 
-  /* Cards */
   --card-bg:    #ffffff;
   --card-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
 
-  /* Accents & dividers */
   --accent:  #0d7a8a;
   --divider: #e2e8f0;
 
-  /* Navigation bar */
   --nav-bg:         rgba(248, 250, 252, 0.9);
   --nav-text:       #0f172a;
   --nav-text-muted: rgba(15, 23, 42, 0.6);
   --nav-border:     rgba(15, 23, 42, 0.15);
 
-  /* Footer */
   --footer-bg: #0b1a2e;
 
-  /* Section grid lines */
   --grid-line: rgba(13, 122, 138, 0.10);
   --grid-bright: rgba(13, 122, 138, 0.20);
-}
 
-/* ── Dark theme (auto via system preference, or forced via .dark class) ── */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:   #1a1c1e;
-    --text: #e2e8f0;
-
-    --card-bg:    #25272a;
-    --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-
-    --accent:  #22d3ee;
-    --divider: #25272a;
-
-    --nav-bg:         rgba(26, 28, 30, 0.88);
-    --nav-text:       #e2e8f0;
-    --nav-text-muted: rgba(226, 232, 240, 0.7);
-    --nav-border:     rgba(226, 232, 240, 0.2);
-
-    --footer-bg: #0b1a2e;
-
-    --grid-line: rgba(34, 211, 238, 0.04);
-    --grid-bright: rgba(34, 211, 238, 0.08);
-  }
+  --logo-filter: brightness(0);        /* darken white logos on light bg */
+  --logo-invert: none;                 /* invert colored logos on dark bg */
 }
 
 html.dark {
@@ -95,28 +63,9 @@ html.dark {
 
   --grid-line: rgba(34, 211, 238, 0.04);
   --grid-bright: rgba(34, 211, 238, 0.08);
-}
 
-/* ── Light theme (forced via .light class on <html>) ── */
-html.light {
-  --bg:   #f8fafc;
-  --text: #0f172a;
-
-  --card-bg:    #ffffff;
-  --card-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
-
-  --accent:  #0d7a8a;
-  --divider: #e2e8f0;
-
-  --nav-bg:         rgba(248, 250, 252, 0.9);
-  --nav-text:       #0f172a;
-  --nav-text-muted: rgba(15, 23, 42, 0.6);
-  --nav-border:     rgba(15, 23, 42, 0.15);
-
-  --footer-bg: #0b1a2e;
-
-  --grid-line: rgba(13, 122, 138, 0.06);
-  --grid-bright: rgba(13, 122, 138, 0.12);
+  --logo-filter: none;
+  --logo-invert: brightness(0) invert(1);
 }
 
 html { scroll-behavior: smooth; }
@@ -149,7 +98,7 @@ nav .logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: no
 nav .logo img { width: 30px; height: 30px; object-fit: cover; display: block; }
 nav .logo span { font-family: 'Dune Rise', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--nav-text); letter-spacing: 1px; transition: color 0.3s; }
 nav .logo span em { font-style: normal; color: #2d5ad6; }
-nav a { color: var(--nav-text-muted); text-decoration: none; margin-left: 1.5rem; font-size: 0.9rem; transition: color 0.2s, color 0.3s; }
+nav a { color: var(--nav-text-muted); text-decoration: none; margin-left: 1.5rem; font-size: 0.9rem; transition: color 0.3s; }
 nav a:hover { color: var(--nav-text); }
 
 .nav-btn {
@@ -419,8 +368,6 @@ section {
   z-index: 1;
 }
 
-.join-panel { z-index: 1; }
-
 /* ── Full-screen panels ── */
 .join-panel {
   min-height: 100vh;
@@ -430,6 +377,7 @@ section {
   padding: 6rem 4rem;
   position: relative;
   overflow: hidden;
+  z-index: 1;
 }
 
 .join-panel.reverse { flex-direction: row-reverse; }
@@ -678,25 +626,15 @@ footer .copy {
   color: var(--text);
 }
 
-html.dark .link-card img[src*="yuque"] {
-  filter: brightness(0) invert(1);
-}
+/* White logos (codeberg) are darkened in light mode; colored logos
+   (yuque/wechat/email) are inverted in dark mode. */
+.link-card img[src*="codeberg"],
+.contact-link-card img[src*="codeberg"] { filter: var(--logo-filter); }
 
-html.light .link-card img[src*="codeberg"] {
-  filter: brightness(0);
-}
-
-@media (prefers-color-scheme: dark) {
-  html:not(.dark):not(.light) .link-card img[src*="yuque"] {
-    filter: brightness(0) invert(1);
-  }
-}
-
-@media (prefers-color-scheme: light) {
-  html:not(.dark):not(.light) .link-card img[src*="codeberg"] {
-    filter: brightness(0);
-  }
-}
+.link-card img[src*="yuque"],
+.contact-link-card img[src*="yuque"],
+.contact-link-card img[src*="email"],
+.contact-wechat-header img[src*="wechat"] { filter: var(--logo-invert); }
 
 @media (max-width: 768px) {
   .proj-links { flex-direction: column; align-items: center; max-width: 300px; }
@@ -798,35 +736,6 @@ html.light .link-card img[src*="codeberg"] {
   font-size: 0.75rem;
   color: var(--gray);
   line-height: 1.4;
-}
-
-html.dark .contact-link-card img[src*="yuque"],
-html.dark .contact-link-card img[src*="email"] {
-  filter: brightness(0) invert(1);
-}
-
-html.dark .contact-wechat-header img[src*="wechat"] {
-  filter: brightness(0) invert(1);
-}
-
-html.light .contact-link-card img[src*="codeberg"] {
-  filter: brightness(0);
-}
-
-@media (prefers-color-scheme: dark) {
-  html:not(.dark):not(.light) .contact-link-card img[src*="yuque"],
-  html:not(.dark):not(.light) .contact-link-card img[src*="email"] {
-    filter: brightness(0) invert(1);
-  }
-  html:not(.dark):not(.light) .contact-wechat-header img[src*="wechat"] {
-    filter: brightness(0) invert(1);
-  }
-}
-
-@media (prefers-color-scheme: light) {
-  html:not(.dark):not(.light) .contact-link-card img[src*="codeberg"] {
-    filter: brightness(0);
-  }
 }
 
 @media (max-width: 560px) {
