@@ -1,0 +1,64 @@
+---
+import { T } from '../i18n/translations';
+
+interface TimelineItem {
+  titleKey: string;
+  descKey: string;
+  imgs: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="timeline" id="timelineSection">
+  <div class="timeline-heading">
+    <span class="join-number">01</span>
+    <h3 data-i18n="join-1-title">{T('join-1-title')}</h3>
+    <p data-i18n="join-1-desc">{T('join-1-desc')}</p>
+  </div>
+  <div class="timeline-heads">
+    {items.map(({ titleKey }) => (
+      <h3 data-i18n={titleKey}>{T(titleKey)}</h3>
+    ))}
+  </div>
+  <div class="timeline-track">
+    <div class="timeline-fill"></div>
+  </div>
+  <div class="timeline-bodies">
+    {items.map(({ descKey, imgs }) => (
+      <div class="timeline-node">
+        <span class="timeline-dot"></span>
+        <div class="timeline-imgs">
+          {imgs.map((src) => <img src={src} alt="" loading="lazy" />)}
+        </div>
+        <p data-i18n={descKey}>{T(descKey)}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const section = document.getElementById('timelineSection');
+  const track = section?.querySelector('.timeline-track') as HTMLElement | null;
+  const fill = section?.querySelector('.timeline-fill') as HTMLElement | null;
+  const dots = section ? Array.from(section.querySelectorAll('.timeline-dot')) : [];
+  if (section && track && fill) {
+    const update = () => {
+      const vh = window.innerHeight;
+      const navHeight = document.querySelector('nav')?.offsetHeight ?? 0;
+      const trackRect = track.getBoundingClientRect();
+      const traveled = vh - trackRect.top;
+      const total = trackRect.height + vh - navHeight;
+      const p = Math.max(0, Math.min(1, traveled / total));
+      fill.style.width = `${p * 100}%`;
+      dots.forEach((dot) => {
+        const dotRect = dot.getBoundingClientRect();
+        const center = dotRect.left + dotRect.width / 2 - trackRect.left;
+        dot.classList.toggle('lit', (center / trackRect.width) * 100 <= p * 100);
+      });
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>

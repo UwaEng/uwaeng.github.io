@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Timeline from '../components/Timeline.astro';
 import { T } from '../i18n/translations';
 
 const projects = [
@@ -8,10 +9,15 @@ const projects = [
   { href: '/gn-01', imgSrc: '/assets/img/gn-01/cover.jpg', imgAltKey: 'alt-gn01', titleKey: 'proj-2-title', descKey: 'proj-2-desc' },
 ];
 
+const timelineItems = [
+  { titleKey: 'timeline-1-title', descKey: 'timeline-1-desc', imgs: ['/assets/img/index/tline-2024-1.jpg', '/assets/img/index/tline-2024-2.jpg'] },
+  { titleKey: 'timeline-2-title', descKey: 'timeline-2-desc', imgs: ['/assets/img/index/tline-2025-1.jpg', '/assets/img/index/tline-2025-2.jpg'] },
+  { titleKey: 'timeline-3-title', descKey: 'timeline-3-desc', imgs: ['/assets/img/js-01/diff-real.jpg', '/assets/img/gn-01/cover.jpg'] },
+];
+
 const joinPanels = [
-  { num: '01', img: '/assets/img/index/whatwedo.jpg', altKey: 'alt-join-1', titleKey: 'join-1-title', descKey: 'join-1-desc' },
   { num: '02', img: '/assets/img/index/teamwork.jpg', altKey: 'alt-join-2', titleKey: 'join-2-title', descKey: 'join-2-desc', reverse: true },
-  { num: '03', img: '/assets/img/placehold/placehold-800x800.svg', altKey: 'alt-join-3', titleKey: 'join-3-title', descKey: 'join-3-desc' },
+  { num: '03', img: '/assets/img/index/whatwedo.jpg', altKey: 'alt-join-3', titleKey: 'join-3-title', descKey: 'join-3-desc' },
 ];
 ---
 
@@ -25,7 +31,6 @@ const joinPanels = [
         <h1>uwa<span>eng</span></h1>
       </div>
       <p class="sub" data-i18n="hero-sub">{T('hero-sub')}</p>
-      <p class="tagline" data-i18n="hero-tagline">{T('hero-tagline')}</p>
       <a class="btn" href="/find_us" data-i18n="hero-btn">{T('hero-btn')}</a>
     </div>
   </section>
@@ -45,6 +50,7 @@ const joinPanels = [
   <!-- ─── WHY JOIN ─── -->
   <section id="why-join">
     <h2 class="section-title" data-i18n="join-title">{T('join-title')}</h2>
+    <Timeline items={timelineItems} />
     {joinPanels.map(({ num, img, altKey, titleKey, descKey, reverse }) => (
       <div class={reverse ? 'join-panel reverse' : 'join-panel'}>
         <div class="join-visual">
