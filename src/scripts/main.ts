@@ -1,4 +1,4 @@
-import { translations, type Lang } from '../i18n/translations';
+import { translations } from '../i18n/translations';
 
 function readStore(key: string): string {
   try {
@@ -17,10 +17,10 @@ function writeStore(key: string, value: string) {
   try { document.cookie = `${key}=${value};path=/;max-age=31536000`; } catch (e) {}
 }
 
-// ─── language ───
-function applyLang(lang: Lang) {
-  const dict = translations[lang] as Record<string, string>;
-  document.documentElement.lang = lang;
+// ─── text ───
+function applyI18n() {
+  const dict = translations.zh as Record<string, string>;
+  document.documentElement.lang = 'zh';
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (key && dict[key] !== undefined) {
@@ -36,19 +36,10 @@ function applyLang(lang: Lang) {
     const key = el.getAttribute('data-i18n-aria');
     if (key && dict[key] !== undefined) (el as HTMLElement).setAttribute('aria-label', dict[key]);
   });
-  const toggle = document.getElementById('langToggle');
-  if (toggle) toggle.textContent = lang === 'en' ? '中' : 'EN';
-  writeStore('uwaeng-lang', lang);
 }
 
 function initI18n() {
-  const toggle = document.getElementById('langToggle');
-  let current: Lang = readStore('uwaeng-lang') === 'zh' ? 'zh' : 'en';
-  applyLang(current);
-  toggle?.addEventListener('click', () => {
-    current = current === 'en' ? 'zh' : 'en';
-    applyLang(current);
-  });
+  applyI18n();
 }
 
 // ─── theme ───
@@ -67,6 +58,9 @@ function initTheme() {
     else if (prefersDark.matches) html.classList.add('dark');
     btn!.innerHTML =
       theme === 'dark' ? '\u{1F319}' : theme === 'light' ? '\u2600\uFE0F' : '\u25D0';
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', html.classList.contains('dark') ? '#1a1c1e' : '#0b1a2e');
     writeStore('uwaeng-theme', theme);
   };
 
@@ -76,7 +70,7 @@ function initTheme() {
     applyTheme(next);
   });
   prefersDark.addEventListener('change', () => {
-    if (readTheme() === 'auto') btn!.innerHTML = '\u25D0';
+    if (readTheme() === 'auto') applyTheme('auto');
   });
 }
 
@@ -96,14 +90,20 @@ function initSiteInteractions() {
   if (hero) {
     const dimmer = hero.querySelector<HTMLElement>('.hero-dimmer');
     const content = document.getElementById('heroContent');
-    const onScroll = () => {
+    let raf = 0;
+    const read = () => {
+      raf = 0;
       const rect = hero.getBoundingClientRect();
       const progress = Math.min(Math.max(-rect.top / rect.height, 0), 1);
       if (dimmer) dimmer.style.opacity = String(progress * 0.7);
       if (content) content.style.transform = `scale(${1 - progress * 0.05})`;
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    read();
   }
 
   const panels = document.querySelectorAll('.join-panel');

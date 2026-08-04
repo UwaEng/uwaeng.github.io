@@ -43,9 +43,11 @@ const { items } = Astro.props;
   const fill = section?.querySelector('.timeline-fill') as HTMLElement | null;
   const dots = section ? Array.from(section.querySelectorAll('.timeline-dot')) : [];
   if (section && track && fill) {
-    const update = () => {
+    const navHeight = document.querySelector('nav')?.offsetHeight ?? 0;
+    let raf = 0;
+    const read = () => {
+      raf = 0;
       const vh = window.innerHeight;
-      const navHeight = document.querySelector('nav')?.offsetHeight ?? 0;
       const trackRect = track.getBoundingClientRect();
       const traveled = vh - trackRect.top;
       const total = trackRect.height + vh - navHeight;
@@ -57,8 +59,11 @@ const { items } = Astro.props;
         dot.classList.toggle('lit', (center / trackRect.width) * 100 <= p * 100);
       });
     };
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    read();
   }
 </script>

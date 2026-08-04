@@ -14,13 +14,14 @@ const { modelSrc, labelKey } = Astro.props;
 </div>
 
 <script>
-  import * as THREE from 'three';
-  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-
   const container = document.getElementById('modelViewer');
   if (container) {
     const modelSrc = container.dataset.model;
+    const [THREE, { OrbitControls }, { GLTFLoader }] = await Promise.all([
+      import('three'),
+      import('three/addons/controls/OrbitControls.js'),
+      import('three/addons/loaders/GLTFLoader.js'),
+    ]);
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0b1a2e);
@@ -111,7 +112,7 @@ const { modelSrc, labelKey } = Astro.props;
       (err) => {
         console.warn('GLB load error:', err);
         if (!loaded) {
-          // placeholder ship shape
+          // procedural fallback model
           const g = new THREE.Group();
           const hull = new THREE.Mesh(
             new THREE.BoxGeometry(1.6, 0.3, 0.5),
