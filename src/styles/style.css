@@ -610,6 +610,7 @@ section {
     padding-top: 0;
   }
 
+  .timeline-heading p { font-size: 1.05rem; }
   .timeline-node-title {
     display: block;
     font-size: 1.3rem;
@@ -940,7 +941,7 @@ footer .copy {
   .join-panel,
   .join-panel.reverse { flex-direction: column; text-align: center; min-height: 100vh; padding: 5rem 1.5rem; justify-content: center; }
   .join-visual { min-height: auto; padding: 1rem; }
-  .join-image { width: min(45vmin, 320px); height: min(45vmin, 320px); }
+  .join-image { width: min(75vw, 75vh, 480px); height: min(75vw, 75vh, 480px); }
   .join-content { padding: 1rem 0; max-width: 100%; }
   .join-content h3 { font-size: 2rem; }
   .join-content p { font-size: 1.05rem; }
@@ -970,7 +971,7 @@ footer .copy {
 
   .join-panel,
   .join-panel.reverse { padding: 4rem 1rem; }
-  .join-image { width: min(38vmin, 240px); height: min(38vmin, 240px); }
+  .join-image { width: min(75vw, 75vh, 400px); height: min(75vw, 75vh, 400px); }
   .join-content h3 { font-size: 1.6rem; }
   .join-content p { font-size: 0.95rem; }
 
