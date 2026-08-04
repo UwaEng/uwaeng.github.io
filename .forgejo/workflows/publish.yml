@@ -9,16 +9,16 @@ jobs:
   publish:
     runs-on: codeberg-tiny
     steps:
-      - name: checkout repository
-        uses: https://codeberg.org/actions/checkout@v4
+      - name: checkout repo
+        uses: actions/checkout@v5
 
-      - name: setup nodejs
-        uses: https://codeberg.org/actions/setup-node@v4
+      - name: setup node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      - name: install dependencies
+      - name: install deps
         run: npm ci
 
       - name: build site
