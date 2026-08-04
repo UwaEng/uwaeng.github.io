@@ -523,6 +523,10 @@ section {
   padding-top: 1.5rem;
 }
 
+.timeline-node-title {
+  display: none;
+}
+
 .timeline-dot {
   position: absolute;
   top: -3.2rem;
@@ -569,9 +573,62 @@ section {
 }
 
 @media (max-width: 768px) {
-  .timeline-heads,
-  .timeline-bodies { grid-template-columns: 1fr; gap: 3rem; }
-  .timeline-heads { margin-bottom: 2rem; }
+  .timeline-heads { display: none; }
+  .timeline-track { display: none; }
+
+  .timeline-bodies {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .timeline-bodies::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 8px;
+    width: 3px;
+    background: var(--divider);
+    border-radius: 2px;
+  }
+
+  .timeline-bodies::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 8px;
+    width: 3px;
+    height: var(--timeline-progress, 0%);
+    background: linear-gradient(180deg, var(--accent), var(--cyan));
+    border-radius: 2px;
+  }
+
+  .timeline-node {
+    text-align: center;
+    padding-top: 0;
+  }
+
+  .timeline-node-title {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .timeline-dot {
+    top: 0.4rem;
+    left: 8px;
+    transform: translateX(-50%);
+  }
+
+  .timeline-dot.lit {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 12px rgba(13, 122, 138, 0.5);
+  }
 }
 
 /* ─── FOOTER ─── */
@@ -887,7 +944,7 @@ footer .copy {
   .join-content { padding: 1rem 0; max-width: 100%; }
   .join-content h3 { font-size: 2rem; }
   .join-content p { font-size: 1.05rem; }
-  .hero-bg-icon { width: min(50vmin, 280px); height: min(50vmin, 280px); }
+  .hero-bg-icon { width: min(60vmin, 340px); height: min(60vmin, 340px); }
   .hero-title-wrap { flex-direction: column; gap: 0.5rem; }
   .hero-content h1 { letter-spacing: 3px; }
   .scroll-btn { display: none; }
@@ -917,7 +974,7 @@ footer .copy {
   .join-content h3 { font-size: 1.6rem; }
   .join-content p { font-size: 0.95rem; }
 
-  .hero-bg-icon { width: min(45vmin, 200px); height: min(45vmin, 200px); opacity: 0.4; }
+  .hero-bg-icon { width: min(95vmin, 300px); height: min(95vmin, 300px); opacity: 0.4; }
   .hero-content { padding: 1rem; }
   .hero-content h1 { font-size: clamp(2rem, 14vw, 3rem); letter-spacing: 2px; }
   .hero-content .sub { font-size: 0.8rem; letter-spacing: 2px; margin-top: 0.4rem; }

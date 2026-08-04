@@ -25,9 +25,10 @@ const { items } = Astro.props;
     <div class="timeline-fill"></div>
   </div>
   <div class="timeline-bodies">
-    {items.map(({ descKey, imgs }) => (
+    {items.map(({ titleKey, descKey, imgs }) => (
       <div class="timeline-node">
         <span class="timeline-dot"></span>
+        <h3 class="timeline-node-title" data-i18n={titleKey}>{T(titleKey)}</h3>
         <div class="timeline-imgs">
           {imgs.map((src) => <img src={src} alt="" loading="lazy" />)}
         </div>
@@ -48,16 +49,31 @@ const { items } = Astro.props;
     const read = () => {
       raf = 0;
       const vh = window.innerHeight;
-      const trackRect = track.getBoundingClientRect();
-      const traveled = vh - trackRect.top;
-      const total = trackRect.height + vh - navHeight;
+      const bodies = section.querySelector('.timeline-bodies') as HTMLElement | null;
+      const vertical = getComputedStyle(track).display === 'none';
+      const ref = (vertical && bodies) ? bodies : track;
+      const refRect = ref.getBoundingClientRect();
+      const traveled = vh - refRect.top;
+      const total = refRect.height + vh - navHeight;
       const p = Math.max(0, Math.min(1, traveled / total));
-      fill.style.width = `${p * 100}%`;
-      dots.forEach((dot) => {
-        const dotRect = dot.getBoundingClientRect();
-        const center = dotRect.left + dotRect.width / 2 - trackRect.left;
-        dot.classList.toggle('lit', (center / trackRect.width) * 100 <= p * 100);
-      });
+      if (vertical && bodies) {
+        fill.style.width = '';
+        const viewCenter = vh / 2;
+        const fillHeight = Math.max(0, Math.min(refRect.height, viewCenter - refRect.top));
+        bodies.style.setProperty('--timeline-progress', `${(fillHeight / refRect.height) * 100}%`);
+        dots.forEach((dot) => {
+          const dotRect = dot.getBoundingClientRect();
+          const center = dotRect.top + dotRect.height / 2;
+          dot.classList.toggle('lit', center <= viewCenter);
+        });
+      } else {
+        fill.style.width = `${p * 100}%`;
+        dots.forEach((dot) => {
+          const dotRect = dot.getBoundingClientRect();
+          const center = dotRect.left + dotRect.width / 2 - refRect.left;
+          dot.classList.toggle('lit', (center / refRect.width) * 100 <= p * 100);
+        });
+      }
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(read);
