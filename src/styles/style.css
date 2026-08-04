@@ -253,7 +253,7 @@ section {
   text-align: center;
   font-size: 2rem;
   font-weight: 800;
-  margin-bottom: 3rem;
+  margin-bottom: 1.5rem;
   letter-spacing: 1px;
   padding: 62px 2rem 0.5rem;
   border-bottom: 1px solid var(--nav-border);
@@ -366,7 +366,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6rem 4rem;
+  padding: 4rem 4rem;
   position: relative;
   overflow: hidden;
   z-index: 1;
@@ -424,7 +424,7 @@ section {
 .join-content h3 {
   font-size: 2.6rem;
   font-weight: 800;
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.8rem;
   color: var(--accent);
   line-height: 1.15;
 }
@@ -453,12 +453,12 @@ section {
 .timeline {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 4rem 2rem 6rem;
+  padding: 3rem 2rem 3rem;
 }
 
 .timeline-heading {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .timeline-heading h3 {
@@ -466,7 +466,7 @@ section {
   font-weight: 800;
   color: var(--accent);
   line-height: 1.15;
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.8rem;
 }
 
 .timeline-heading p {
@@ -817,6 +817,9 @@ footer .copy {
 }
 
 /* ─── CONTACT PAGE ─── */
+.contact-page {
+  padding: 3rem 2rem 2rem;
+}
 .contact-wechat {
   text-align: center;
   margin-bottom: 3rem;
@@ -924,6 +927,16 @@ footer .copy {
 }
 
 /* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .join-panel,
+  .join-panel.reverse { flex-direction: column; text-align: center; min-height: 100vh; padding: 3rem 1.5rem; justify-content: center; }
+  .join-visual { min-height: auto; padding: 1rem; }
+  .join-image { width: min(75vw, 75vh, 480px); height: min(75vw, 75vh, 480px); }
+  .join-content { padding: 1rem 0; max-width: 100%; }
+  .join-content h3 { font-size: 2rem; }
+  .join-content p { font-size: 1.05rem; }
+}
+
 @media (max-width: 768px) {
   nav { padding: 0.7rem 1rem; }
   nav .logo img { width: 26px; height: 26px; }
@@ -932,19 +945,12 @@ footer .copy {
   .theme-toggle { width: 32px; height: 32px; font-size: 0.95rem; margin-left: 0.8rem; }
 
   section { padding: 3rem 1.2rem; }
-  .section-title { font-size: 1.6rem; margin-bottom: 2rem; padding: 48px 1.2rem 0.4rem; }
+  .section-title { font-size: 1.6rem; margin-bottom: 1.5rem; padding: 48px 1.2rem 0.4rem; }
 
   .scroll-container { padding: 0.5rem 1rem; gap: 1rem; }
   .project-card { flex: 0 0 300px; }
   .project-card-img img { height: 180px; }
 
-  .join-panel,
-  .join-panel.reverse { flex-direction: column; text-align: center; min-height: 100vh; padding: 5rem 1.5rem; justify-content: center; }
-  .join-visual { min-height: auto; padding: 1rem; }
-  .join-image { width: min(75vw, 75vh, 480px); height: min(75vw, 75vh, 480px); }
-  .join-content { padding: 1rem 0; max-width: 100%; }
-  .join-content h3 { font-size: 2rem; }
-  .join-content p { font-size: 1.05rem; }
   .hero-bg-icon { width: min(60vmin, 340px); height: min(60vmin, 340px); }
   .hero-title-wrap { flex-direction: column; gap: 0.5rem; }
   .hero-content h1 { letter-spacing: 3px; }
@@ -960,7 +966,7 @@ footer .copy {
   .theme-toggle { width: 28px; height: 28px; font-size: 0.8rem; margin-left: 0.5rem; }
 
   section { padding: 2rem 0.8rem; }
-  .section-title { font-size: 1.3rem; margin-bottom: 1.5rem; padding: 38px 0.8rem 0.3rem; }
+  .section-title { font-size: 1.3rem; margin-bottom: 1.2rem; padding: 38px 0.8rem 0.3rem; }
 
   .scroll-container { padding: 0.3rem 0.5rem; gap: 0.8rem; }
   .project-card { flex: 0 0 260px; }
@@ -975,7 +981,7 @@ footer .copy {
   .join-content h3 { font-size: 1.6rem; }
   .join-content p { font-size: 0.95rem; }
 
-  .hero-bg-icon { width: min(95vmin, 300px); height: min(95vmin, 300px); opacity: 0.4; }
+  .hero-bg-icon { width: min(95vmin, 300px); height: min(95vmin, 300px); opacity: 0.75; }
   .hero-content { padding: 1rem; }
   .hero-content h1 { font-size: clamp(2rem, 14vw, 3rem); letter-spacing: 2px; }
   .hero-content .sub { font-size: 0.8rem; letter-spacing: 2px; margin-top: 0.4rem; }

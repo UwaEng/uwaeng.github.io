@@ -35,13 +35,16 @@ const { leftSrc, rightSrc } = Astro.props;
     setPos(((clientX - rect.left) / rect.width) * 100);
   };
 
-  divider.addEventListener('pointerdown', (e) => {
+  track.addEventListener('pointerdown', (e) => {
     dragging = true;
-    divider.setPointerCapture(e.pointerId);
+    onMove(e.clientX);
+    try {
+      track.setPointerCapture(e.pointerId);
+    } catch (err) {}
   });
-  divider.addEventListener('pointermove', (e) => dragging && onMove(e.clientX));
-  divider.addEventListener('pointerup', () => (dragging = false));
-  divider.addEventListener('pointercancel', () => (dragging = false));
+  track.addEventListener('pointermove', (e) => dragging && onMove(e.clientX));
+  track.addEventListener('pointerup', () => (dragging = false));
+  track.addEventListener('pointercancel', () => (dragging = false));
 
   setPos(50);
 </script>

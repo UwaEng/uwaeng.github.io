@@ -13,6 +13,13 @@
   max-width: 800px;
   margin: 0 auto;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 769px) {
+  .compare-slider { max-width: 560px; }
 }
 
 .compare-track {
@@ -22,6 +29,7 @@
   overflow: hidden;
   border-radius: 12px;
   box-shadow: var(--card-shadow);
+  touch-action: pan-y;
 }
 
 .compare-img {
@@ -49,6 +57,16 @@
   transform: translateX(-50%);
   z-index: 2;
   box-shadow: 0 0 8px rgba(0,0,0,0.4);
+  touch-action: none;
+}
+
+.compare-divider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -24px;
+  right: -24px;
 }
 
 .compare-knob {
@@ -100,4 +118,8 @@
 
 @media (max-width: 768px) {
   .model-viewer { height: 40vh; }
+}
+
+@media (pointer: coarse) {
+  .compare-knob { width: 48px; height: 48px; }
 }
