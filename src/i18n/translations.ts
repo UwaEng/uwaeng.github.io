@@ -9,7 +9,7 @@ export const translations = {
     'footer-nav-other': '其他',
     'footer-nav-contact': '找到我们',
     'footer-copy': '2026 北大附中 UwaEng · 水下工程社',
-    'link-codeberg': 'Codeberg',
+    'link-github': 'GitHub',
     'link-yuque': '语雀',
     'aria-theme': '切换主题',
 
@@ -47,7 +47,7 @@ export const translations = {
     'js-01-model-label': 'JS-01 3D模型',
     'js-01-title': 'JS-01 "梭鱼" · UwaEng',
     'js-01-desc': '全封闭机体结构的实际应用',
-    'js-01-source-title': 'Codeberg',
+    'js-01-source-title': 'GitHub',
     'js-01-docs-title': '语雀',
 	'js-01-media-1': '3D打印技术主要应用于非承压结构件的快速原型制造与现场应急修复。其核心价值在于压缩设计验证周期，通过增材制造工艺，可实现功能性部件在数小时内的物理迭代，有效降低开模试错成本。\n对于一些复杂零件及外壳设计，社团通过使用工程塑料进行3D打印，显著降低加工成本。',
     'js-01-media-2': 'Autodesk CFD软件是进行流体仿真分析的核心工具，其应用贯穿于设计验证与性能评估环节。\n社团成员借助该软件，可对推进器叶片的推力系数、导管流场的压力分布以及航行器壳体的阻力特性进行数值模拟，从而在物理样机制造前完成多工况下的性能预测。通过设定不同的来流速度、旋转速度及边界条件，团队能够系统评估设计参数的敏感性，并据此优化几何构型，减少对物理试验的过度依赖。',
@@ -65,7 +65,7 @@ export const translations = {
     'findus-title': '找到我们 · UwaEng',
     'findus-heading': '找到我们',
     'link-yuque-desc': '主要工作区',
-	'link-codeberg-desc': '软件代码库',
+	'link-github-desc': '软件代码库',
     'link-email-desc': '联系与咨询',
   },
 } as const;
